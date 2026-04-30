@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+  .mobile-container {
+    @apply max-w-sm mx-auto bg-white min-h-screen flex flex-col relative;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Remove default input focus ring */
+input:focus,
+textarea:focus,
+button:focus {
+  outline: none;
+}
+
+/* Ensure proper safe area spacing on mobile */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+}
